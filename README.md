@@ -62,3 +62,7 @@ For translation or layout issues, include the browser, page language and a minim
 
 MIT licensed.
 
+
+## Run the checks
+
+With Node 24, Python 3 (available as python) and Google Chrome installed, run `npm ci` then `npm test`. The browser tests use a local server on port 8137 and fictional inputs.

@@ -4,9 +4,24 @@
   "description": "Arabic and English accessibility toolkit for HTML forms, text direction, digits and dates",
   "type": "module",
   "exports": "./toolkit.js",
-  "files": ["toolkit.js", "friendly-validation.js"],
+  "files": [
+    "toolkit.js",
+    "friendly-validation.js"
+  ],
   "license": "MIT",
   "repository": "github:SamiArar619/mind-sos-friendly-validation",
   "homepage": "https://samiarar619.github.io/mind-sos-friendly-validation/",
-  "keywords": ["arabic", "rtl", "i18n", "accessibility", "form-validation"]
+  "keywords": [
+    "arabic",
+    "rtl",
+    "i18n",
+    "accessibility",
+    "form-validation"
+  ],
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  },
+  "scripts": {
+    "test": "node --test toolkit.test.js && playwright test"
+  }
 }
