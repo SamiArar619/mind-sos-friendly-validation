@@ -1,0 +1,12 @@
+{
+  "name": "mind-sos-friendly-validation",
+  "version": "1.0.0",
+  "description": "Arabic and English accessibility toolkit for HTML forms, text direction, digits and dates",
+  "type": "module",
+  "exports": "./toolkit.js",
+  "files": ["toolkit.js", "friendly-validation.js"],
+  "license": "MIT",
+  "repository": "github:SamiArar619/mind-sos-friendly-validation",
+  "homepage": "https://samiarar619.github.io/mind-sos-friendly-validation/",
+  "keywords": ["arabic", "rtl", "i18n", "accessibility", "form-validation"]
+}

@@ -1,10 +1,36 @@
-# Mind SOS Friendly Validation
+# Mind SOS Arabic Accessibility Toolkit
 
+[Try the Arabic and English demo](https://samiarar619.github.io/mind-sos-friendly-validation/) · [Report a problem](https://github.com/SamiArar619/mind-sos-friendly-validation/issues)
+
+The Mind SOS language bridge uses the validation module to keep browser errors in the language chosen by the visitor. This standalone edition adds direction switching, numeral conversion and date formatting for other bilingual websites.
+
+## Installation
+
+Copy both JavaScript files into the same directory and import from `./toolkit.js`. You can also install from GitHub with `npm install github:SamiArar619/mind-sos-friendly-validation#v1.0.0` and use a bundler.
+
+```js
+import { installFriendlyValidation, setLanguage, convertDigits, formatDate }
+  from 'mind-sos-friendly-validation';
+
+setLanguage(document, 'ar');
+const dispose = installFriendlyValidation(document);
+convertDigits('ID 123', 'ar'); // ID ١٢٣
+convertDigits('١٢۳', 'en'); // 123
+formatDate(new Date(), 'ar', { timeZone: 'Asia/Amman' });
+```
+
+Use plain text leaves such as `<span data-en="Continue" data-ar="متابعة"></span>`. Switching languages replaces the contents of these elements and updates the document language and direction. Call dispose before switching and reinstall to clear old alerts. Use native buttons for keyboard support. Dates default to a long Gregorian date. Pass dateStyle and timeZone to customize display.
+
+## تجربة الأدوات
+
+جرّب [المثال التفاعلي](https://samiarar619.github.io/mind-sos-friendly-validation/) للتبديل بين العربية والإنجليزية. يتغيّر اتجاه الصفحة تلقائيًا. حوّل الأرقام داخل أي نص واعرض التاريخ بالتقويم الميلادي. استخدم زر الانتقال بلوحة المفاتيح للتنقّل بين الحقول.
+
+## Form validation
 Display native HTML form errors in Arabic or English, even when the browser uses a different language. Extracted from the [Mind SOS](https://www.msosjo.com/) language bridge. No dependencies or network calls.
 
 ## Try it
 
-Serve this directory with `python -m http.server 8000 --bind 127.0.0.1` and open [the demo](http://127.0.0.1:8000/demo.html). Submit an empty form, then switch languages and try again.
+Serve this directory with `python -m http.server 8000 --bind 127.0.0.1` and open [the demo](http://127.0.0.1:8000/). Submit an empty form, then switch languages and try again.
 
 ## Use it
 
@@ -35,3 +61,4 @@ Missing values, invalid emails, short text and numeric constraints have specific
 For translation or layout issues, include the browser, page language and a minimal example with fictional data.
 
 MIT licensed.
+

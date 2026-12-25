@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mind SOS Arabic Accessibility Toolkit</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #101923; color: #eaf2f4; font: 17px/1.7 system-ui, sans-serif; }
+    main { max-width: 900px; margin: auto; padding: clamp(20px, 5vw, 64px); }
+    header { display: flex; justify-content: space-between; gap: 16px; align-items: center; flex-wrap: wrap; }
+    h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.25; margin-bottom: .5em; }
+    .brand { color: #7de0cc; font-weight: 700; letter-spacing: .04em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 20px; margin-top: 32px; }
+    section { border: 1px solid #354654; border-radius: 18px; background: #192733; padding: 24px; }
+    h2 { margin-top: 0; font-size: 1.35rem; }
+    label { display: block; margin: 16px 0; }
+    input, button { font: inherit; border-radius: 9px; padding: 9px 14px; }
+    input { display: block; width: 100%; margin-top: 5px; background: #101923; color: #fff; border: 1px solid #607784; }
+    button { background: #7de0cc; color: #102b28; border: 0; cursor: pointer; font-weight: 650; }
+    :focus-visible { outline: 3px solid #ffdb83; outline-offset: 3px; }
+    .friendly-validation { color: #ffc2ac; }
+    output { display: block; overflow-wrap: anywhere; margin-top: 12px; }
+    footer { margin-top: 36px; color: #adbec9; }
+    a { color: #7de0cc; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="brand" dir="ltr">Mind SOS</span>
+    <button type="button" id="language" lang="en">English</button>
+  </header>
+  <h1 data-ar="أدوات الوصول باللغة العربية" data-en="Arabic Accessibility Toolkit">أدوات الوصول باللغة العربية</h1>
+  <p data-ar="جرّب التحقق من الحقول وتحويل الأرقام وتنسيق التاريخ مع دعم اتجاه النص." data-en="Explore form validation, digit conversion and date formatting with text direction support.">جرّب التحقق من الحقول وتحويل الأرقام وتنسيق التاريخ مع دعم اتجاه النص.</p>
+  <div class="grid">
+    <section>
+      <h2 data-ar="التحقق من النموذج" data-en="Form validation">التحقق من النموذج</h2>
+      <form id="example">
+        <label><span data-ar="البريد الإلكتروني" data-en="Email address">البريد الإلكتروني</span><input type="email" required autocomplete="off" dir="ltr"></label>
+        <label><span data-ar="العمر (1–120)" data-en="Age (1–120)">العمر (1–120)</span><input type="number" min="1" max="120" required></label>
+        <button data-ar="تحقق" data-en="Validate">تحقق</button>
+        <output id="status" aria-live="polite"></output>
+      </form>
+    </section>
+    <section>
+      <h2 data-ar="الأرقام والتاريخ" data-en="Digits and dates">الأرقام والتاريخ</h2>
+      <label><span data-ar="نص يحتوي على أرقام" data-en="Text containing digits">نص يحتوي على أرقام</span><input id="digits" value="12345"></label>
+      <output id="converted" aria-live="polite"></output>
+      <p data-ar="تاريخ اليوم" data-en="Today's date">تاريخ اليوم</p>
+      <output id="date"></output>
+    </section>
+  </div>
+  <footer><a href="https://github.com/SamiArar619/mind-sos-friendly-validation">GitHub</a></footer>
+</main>
+<script type="module">
+  import { installFriendlyValidation, setLanguage, convertDigits, formatDate } from './toolkit.js';
+  let language = 'ar';
+  const form = document.querySelector('#example');
+  const digits = document.querySelector('#digits');
+  const status = document.querySelector('#status');
+  const toggle = document.querySelector('#language');
+  let uninstall = installFriendlyValidation(document);
+  function refresh() {
+    document.querySelector('#converted').textContent = convertDigits(digits.value, language);
+    document.querySelector('#date').textContent = formatDate(new Date(), language);
+  }
+  toggle.addEventListener('click', () => {
+    language = language === 'ar' ? 'en' : 'ar';
+    setLanguage(document, language);
+    toggle.textContent = language === 'ar' ? 'English' : 'العربية';
+    toggle.lang = language === 'ar' ? 'en' : 'ar';
+    status.textContent = '';
+    uninstall();
+    uninstall = installFriendlyValidation(document);
+    refresh();
+  });
+  digits.addEventListener('input', refresh);
+  form.addEventListener('input', () => { status.textContent = ''; });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    status.textContent = language === 'ar' ? 'القيم صحيحة' : 'Values are valid';
+  });
+  refresh();
+</script>
+</body>
+</html>
+
