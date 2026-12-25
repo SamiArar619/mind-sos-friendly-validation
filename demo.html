@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mind SOS · Friendly Validation</title>
+<style>
+body{margin:8vh auto;padding:0 1.2rem;max-width:28rem;background:#f8f6f1;color:#193b38;font:18px/1.6 system-ui}
+button,input{font:inherit;padding:.55rem .9rem;border:1px solid #49736e;border-radius:.6rem}
+button{background:#155651;color:white;cursor:pointer}
+input{display:block;box-sizing:border-box;width:100%;margin:.4rem 0}
+label,output{display:block;margin:1.5rem 0}
+.friendly-validation{color:#962f22}
+</style>
+<button id="toggle" lang="en">English</button>
+<h1>جرّب التحقق من الحقول</h1>
+<form>
+  <label><span>العمر التجريبي (١–١٢٠)</span><input type="number" required min="1" max="120"></label>
+  <button>تحقّق</button>
+</form>
+<output></output>
+<script type="module">
+import { installFriendlyValidation } from './friendly-validation.js';
+const page = document.documentElement;
+const form = document.querySelector('form');
+const result = document.querySelector('output');
+const toggle = document.querySelector('#toggle');
+let remove = installFriendlyValidation();
+toggle.onclick = () => {
+  remove();
+  const english = page.lang === 'ar';
+  page.lang = english ? 'en' : 'ar';
+  page.dir = english ? 'ltr' : 'rtl';
+  toggle.lang = english ? 'ar' : 'en';
+  toggle.textContent = english ? 'العربية' : 'English';
+  document.querySelector('h1').textContent = english ? 'Try form validation' : 'جرّب التحقق من الحقول';
+  form.querySelector('span').textContent = english ? 'Example age (1–120)' : 'العمر التجريبي (١–١٢٠)';
+  form.querySelector('button').textContent = english ? 'Check' : 'تحقّق';
+  result.textContent = '';
+  remove = installFriendlyValidation();
+};
+form.oninput = () => { result.textContent = ''; };
+form.onsubmit = event => {
+  event.preventDefault();
+  result.textContent = page.lang === 'en' ? 'Valid entry' : 'القيمة صحيحة';
+};
+</script>
+</html>
